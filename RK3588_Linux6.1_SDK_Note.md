@@ -8,26 +8,158 @@
 
 ---
 
+## rk3588_linux6.1_release_v1.4.0_20251220.xml Note
+
+### System & Base Framework Updates
+
+- Kernel upgraded **6.1.118 → 6.1.141**
+
+- Yocto upgraded **5.0.8 → 5.0.14**
+
+- Debian upgraded to **12.12**
+
+- Buildroot core platform components updated
+
+- Removed **Python2 dependency**
+
+- **RISC-V support enabled**
+
+- Improved automatic cross-toolchain detection mechanism
+
+### Yocto Updates
+
+- Adapted to latest **GStreamer & Weston patches**
+
+- Fixed **dhcpcd abnormal behavior**
+
+- **umtprd supports USB 3.0**, compatible when kernel message queue is disabled
+
+- **adbd supports IPv6-disabled scenario**
+
+- ADB supports **disable TCP network function**
+
+### Debian Improvements
+
+- Fixed Xserver `enc_clone_mask` handling & optimized display switching logic
+
+- Fixed **RK3588 Debian12 V130 HDMI resolution switch failure (low→high)**
+
+- Added support to build **Debian without desktop**
+
+- Support mounting **tmpfs on `/tmp`**
+
+- Support customizable Debian package list
+
+- Support configuring **default username & password**
+
+- Support **serial login authentication**
+
+- Support building **chip-specific Debian firmware images**
+
+### RootFS / Filesystem
+
+- Support **read-only rootfs**
+
+- Enable **rootfs check & recovery under systemd**
+
+- Support **compressed root filesystem**
+
+- Support user partition filesystem build parameter configuration
+
+- Fixed kernel build issue when **recovery is disabled**
+
+- Fixed user partition **read-only mount default issue**
+
+- Fixed **UBI PEB size configuration issue**
+
+- Fixed **async-commit not effective under systemd**
+
+- Fixed **first boot rootfs read-only mount issue**
+
+- Support **jumping to specific config menu directly**
+
+### Kernel & Driver Fixes / Optimization
+
+- Fixed **ADB unstable connection** on macOS / Ubuntu in Linux-6.1 SDK
+
+- Fixed **PCIe power-cycle test issue**
+
+- Improved **exFAT write performance**
+
+- Fixed **Bluetooth file transfer failure**
+
+- Fixed **USB-gadget restart & hot-plug instability**
+
+- Fixed **OTG/HOST switching abnormal**
+
+- Fixed **USB malfunction after PC suspend/resume**
+
+- Fixed **SPI half-level signal issue** on RK806
+
+- Fixed **recovery build affecting normal kernel firmware issue**
+
+### ISP / Multimedia / Video Enhancements
+
+- Fixed **multi-camera AIISP crash during dynamic switching**
+
+- Improved **FPN + AIBNR image quality**
+
+  > Requires **rkaiq ≥ v6.0x32.0** & ISP driver **≥ v3.2.0**
+
+### RTOS Updates
+
+- Added **RPMSG optimization for RK3576 / RK3588**
+
+### Miscellaneous Enhancements
+
+- Support **quick navigation to specific configuration menu**
+
+- Support **rootfs compression**
+
+- Enhanced **ADB network control**
+
+- Debian user configuration usability improvements
+
+- Support building **chip-customized Debian images**
+
+- General stability & compatibility improvements
+
 ## rk3588_linux6.1_release_v1.3.0_20250620.xml Note
 
 ### Summary of Major Updates
 
 - Optimize SDK compilation environment checks and prompts
+
 - Optimize Yocto configuration mechanism to facilitate custom development for small chips
+
 - Optimize frecon virtual terminal mechanism
+
 - Optimize root file system overlay mechanism
+
 - Optimize recovery configuration mechanism
+
 - Support scenarios with standalone Wi-Fi only (no Bluetooth)
+
 - Refactor rkscripts for greater generality
+
 - Add SDK security updates and support/documentation related to CVEs
+
 - Add Yocto and Debian support for chips without a GPU
+
 - Add Debian 12 Wayland system support
+
 - Add more environment checks and prompt messages
+
 - Upgrade Chromium to the latest LTS version R132
+
 - Buildroot supports the mimalloc memory allocator
+
 - Weston supports hardware mouse scaling
+
 - Optimize Weston boot speed
+
 - Buildroot supports configuration of serial port login methods under systemd
+
 - Update ADB to a newer version to support more features
 
 ### Major Issues Fixed in the SDK
@@ -163,7 +295,7 @@
 | Debian | 1. Updated the package-patches directory for third-party custom packages<br/>2. Added support for weston/wayland hardware acceleration<br/>3. Updated rkaiq/rknpu2/mpp/gst-rkmpp/rga2/libmali libraries to adapt to the new version of the SDK<br/>4. Upgraded the Chromium browser to the LTS version 126.0.6478.126<br/>5. Added ibus Chinese input method support<br/>6. Added the light-locker package to resolve the lock screen function ineffectiveness issue<br/>7. Added the eject package to resolve the automatic ejection function for some devices |
 | Yocto | 1. Updated Yocto to 5.0.3 LTS<br/>2. Upgraded chromium to versions 124, 125, 126<br/>3. Supported Gstreamer 1.22.12 |
 | RTOS | 1. Added flexbus, DAC mode, ADC mode, BSP support, and updates to the HAL core library<br/>2. Enhanced USB functionality, including adding phy id parameters, increasing core soft reset time, etc.<br/>3. Updated the ota module to support the new OTA upgrade process<br/>4. Added support for multiple audio devices and drivers |
-| RKWIFIBT, RKWIFIBT-APP | 1. Improved the power consumption of audio communication through I2S/PCM during calls, reduced call latency, and enhanced the experience<br/>2. Improved Bluetooth compatibility with Windows 7/10/11<br/>3. Improved the functionality of call AT commands, such as answer/hang up/redial, solving the issue of some Windows systems not sending AT commands<br/>4. Improved the phone book function to fully obtain: complete contacts/call records/missed records, etc.<br/>5. Added a mix description to facilitate customers' management of multi-channel audio<br/>6. Added file transfer functionality and API, enabling bidirectional file transfer with mobile phones and PCs<br/>7. Newly added support for iOS system ANCS notification functionality, similar to smartwatch notification functionality<br/>8. Newly added support for 6.10 kernel Infineon module drivers: including some traditional driver upgrades and new module WiFi6/6E support |
+| RKWIFIBT, RKWIFIBT-APP | 1. Improved the power consumption of audio communication through I2S/PCM during calls, reduced call latency, and enhanced the experience<br/>2. Improved Bluetooth compatibility with Windows 7/10/11<br/>3. Improved the functionality of call AT commands, such as answer/hang up/redial, solving the issue of some Windows systems not sending AT commands<br/>4. Improved the phone book function to fully obtain: complete contacts/call records/missed records, etc.<br/>5. Added a mix description to facilitate customers' management of multi-channel audio<br/>6. Added file transfer functionality and API, enabling bidirectional file transfer with mobile phones and PCs<br/>7. Newly added support for iOS system ANCS notification functionality, similar to smartwatch notification functionality<br/>8. Newly added support for 6.1 kernel Infineon module drivers: including some traditional driver upgrades and new module WiFi6/6E support |
 | PREEMPT_RT, XENOMAI | 1. Ported the real-time patch of kernel 6.1.84<br/>2. Documentation updated |
 | Optee | 1. Added support for optee's ufs rpmb<br/>2. Updated rk_tee_user<br/>3. Support for reading and writing Non-Protected OEM Zone area OTP data<br/>4. Support for software TA encryption key functionality, allowing customers to use TA encryption functionality without burning keys<br/>5. Support for block reading of RPMB data<br/>6. Disabled Keylad's OTP zero bit count function<br/>7. Support for OTP hardware lock functionality, allowing secure and non-secure OTP to access simultaneously |
 | rkscripts | The update of the rkscript repository mainly focuses on the improvement of USB device configuration, including support for custom PID, reducing warnings, fixing typos, prioritizing the ntfs3 driver, UMS fallback mechanism, forcing local loopback, cleaning up old files during initialization, running file system checks when configuring UMS, retrying when starting fails, and adding example hook functions for rndis |
